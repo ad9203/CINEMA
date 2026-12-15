@@ -1,0 +1,140 @@
+
+import { useState } from "react";
+import { Link, useNavigate, useLocation } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
+import { Film } from "lucide-react";
+
+const LoginPage = () => {
+    const navigate = useNavigate();
+    const location = useLocation();
+    const { login } = useAuth();
+
+    const [formData, setFormData] = useState({
+        email: "",
+        password: ""
+    });
+
+    const [error, setError] = useState("");
+    const [loading, setLoading] = useState(false);
+
+    const handleChange = (e) => {
+        setFormData({
+            ...formData,
+            [e.target.name]: e.target.value
+        });
+    };
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+
+        try {
+            setLoading(true);
+            setError("");
+
+            await login(formData);
+
+            navigate(location.state?.from?.pathname || "/", {
+                replace: true
+            });
+
+        } catch (err) {
+            console.error(err);
+
+            setError(
+                err.response?.data?.message ||
+                "Invalid email or password."
+            );
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    return (
+        <main className="min-h-[85vh] flex items-center justify-center px-6 py-12">
+
+            <div className="w-full max-w-md bg-[#000814] border border-white/10 rounded-2xl p-8 shadow-xl">
+
+                <div className="text-center mb-8">
+
+                    <Film
+                        size={40}
+                        className="text-red-500 mx-auto mb-4"
+                    />
+
+                    <h1 className="text-3xl font-bold">
+                        Welcome Back
+                    </h1>
+
+                    <p className="text-gray-400 mt-2">
+                        Sign in to continue your movie experience.
+                    </p>
+
+                </div>
+
+                <form onSubmit={handleSubmit} className="space-y-5">
+
+                    <div>
+                        <label className="block text-sm text-gray-300 mb-2">
+                            Email Address
+                        </label>
+
+                        <input
+                            type="email"
+                            name="email"
+                            value={formData.email}
+                            onChange={handleChange}
+                            placeholder="Enter your email"
+                            required
+                            className="w-full bg-[#02040f] border border-white/10 rounded-lg px-4 py-3 outline-none focus:border-red-500"
+                        />
+                    </div>
+
+                    <div>
+                        <label className="block text-sm text-gray-300 mb-2">
+                            Password
+                        </label>
+
+                        <input
+                            type="password"
+                            name="password"
+                            value={formData.password}
+                            onChange={handleChange}
+                            placeholder="Enter your password"
+                            required
+                            className="w-full bg-[#02040f] border border-white/10 rounded-lg px-4 py-3 outline-none focus:border-red-500"
+                        />
+                    </div>
+
+                    {error && (
+                        <p className="text-red-400 text-sm">
+                            {error}
+                        </p>
+                    )}
+
+                    <button
+                        type="submit"
+                        disabled={loading}
+                        className="w-full bg-red-600 hover:bg-red-700 disabled:bg-gray-600 py-3 rounded-lg font-semibold transition"
+                    >
+                        {loading ? "Signing in..." : "Login"}
+                    </button>
+
+                </form>
+
+                <p className="text-center text-gray-400 mt-7 text-sm">
+                    Don't have an account?{" "}
+                    <Link
+                        to="/register"
+                        className="text-red-400 hover:text-red-300 font-semibold"
+                    >
+                        Register
+                    </Link>
+                </p>
+
+            </div>
+
+        </main>
+    );
+};
+
+export default LoginPage;
