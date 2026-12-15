@@ -1,6 +1,7 @@
 
 package com.cinema.backend.config;
 
+import org.springframework.beans.factory.annotation.Value;
 import java.util.Arrays;
 
 import org.springframework.context.annotation.Bean;
@@ -21,6 +22,8 @@ import com.cinema.backend.security.JwtAuthenticationFilter;
 @Configuration
 public class SecurityConfig {
 
+	@Value("${app.cors.allowed-origin:http://localhost:5173}")
+	private String frontendOrigin;
     private final JwtAuthenticationFilter jwtAuthenticationFilter;
 
     public SecurityConfig(JwtAuthenticationFilter jwtAuthenticationFilter) {
@@ -63,7 +66,10 @@ public class SecurityConfig {
         CorsConfiguration configuration = new CorsConfiguration();
 
         configuration.setAllowedOrigins(
-            Arrays.asList("http://localhost:5173")
+        	    Arrays.asList(
+        	        "http://localhost:5173",
+        	        frontendOrigin
+        	    )
         );
 
         configuration.setAllowedMethods(
