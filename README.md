@@ -1,7 +1,5 @@
 # 🎬 CINEMA — Full-Stack Movie Ticket Booking Platform     
 
-Link - https://cinema-frontend-6x0b.onrender.com/
-
 **A full-stack movie ticket booking application built with React, Spring Boot, and PostgreSQL.**
 
 CINEMA is a web-based movie ticket booking platform that allows users to discover movies, explore theatres and showtimes, select seats, and manage their bookings through an intuitive interface.
