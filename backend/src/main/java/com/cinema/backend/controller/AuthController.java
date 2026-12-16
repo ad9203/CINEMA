@@ -40,7 +40,6 @@ public class AuthController {
     private final AuthService authService;
     private final EmailVerificationService emailVerificationService;
     private final PasswordResetService passwordResetService;
-    
     public AuthController(
             AuthService authService,
             EmailVerificationService emailVerificationService,
@@ -64,6 +63,28 @@ public class AuthController {
             @Valid @RequestBody LoginRequest request) {
 
         return authService.login(request);
+    }
+    
+    @PostMapping("/resend-verification")
+    public ResponseEntity<Map<String, String>> resendVerification(
+            @RequestBody Map<String, String> request) {
+
+        String email = request.get("email");
+
+        if (email == null || email.isBlank()) {
+            return ResponseEntity.badRequest().body(
+                Map.of("message", "Email is required.")
+            );
+        }
+
+        emailVerificationService.resendVerificationEmail(email.trim());
+
+        return ResponseEntity.ok(
+            Map.of(
+                "message",
+                "If your account exists and is not verified, a verification email has been sent."
+            )
+        );
     }
     
     @GetMapping("/me")

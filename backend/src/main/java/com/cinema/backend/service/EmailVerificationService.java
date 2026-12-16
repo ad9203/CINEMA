@@ -89,6 +89,30 @@ public class EmailVerificationService {
 
         emailService.sendEmail(email, subject, body);
     }
+    
+    public void resendVerificationEmail(String email) {
+
+        Map<String, Object> user;
+
+        try {
+            user = userRepository.findByEmail(email);
+        } catch (org.springframework.dao.EmptyResultDataAccessException ex) {
+            return;
+        }
+
+        // Don't send another verification email if already verified
+        if (Boolean.TRUE.equals(user.get("email_verified"))) {
+            return;
+        }
+
+        Long userId = ((Number) user.get("id")).longValue();
+        String fullName = (String) user.get("full_name");
+        String registeredEmail = (String) user.get("email");
+
+        // Reuse existing secure token generation and email logic
+        sendVerificationEmail(userId, fullName, registeredEmail);
+    }
+    
 
     @Transactional
     public void verifyEmail(String rawToken) {

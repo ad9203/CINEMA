@@ -15,3 +15,12 @@ export const getCurrentUser = async () => {
     const response = await apiClient.get("/auth/me");
     return response.data;
 };
+
+export const resendVerificationEmail = async (email) => {
+    const response = await apiClient.post(
+        "/auth/resend-verification",
+        { email }
+    );
+
+    return response.data;
+};

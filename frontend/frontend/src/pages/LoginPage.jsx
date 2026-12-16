@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { resendVerificationEmail } from "../services/authService";
 import { Film } from "lucide-react";
 
 const LoginPage = () => {
@@ -17,6 +18,10 @@ const LoginPage = () => {
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(false);
 
+    const [showResend, setShowResend] = useState(false);
+    const [resendLoading, setResendLoading] = useState(false);
+    const [resendMessage, setResendMessage] = useState("");
+
     const handleChange = (e) => {
         setFormData({
             ...formData,
@@ -30,6 +35,8 @@ const LoginPage = () => {
         try {
             setLoading(true);
             setError("");
+            setShowResend(false);
+            setResendMessage("");
 
             await login(formData);
 
@@ -40,12 +47,55 @@ const LoginPage = () => {
         } catch (err) {
             console.error(err);
 
-            setError(
+            const status = err.response?.status;
+            const message =
+                err.response?.data?.detail ||
                 err.response?.data?.message ||
-                "Invalid email or password."
-            );
+                err.response?.data?.title ||
+                "";
+
+            if (status === 403) {
+                setError(
+                    message || "Please verify your email before logging in."
+                );
+                setShowResend(true);
+            } else {
+                setError(
+                    message || "Invalid email or password."
+                );
+            }
+
         } finally {
             setLoading(false);
+        }
+    };
+
+    const handleResendVerification = async () => {
+        try {
+            setResendLoading(true);
+            setResendMessage("");
+            setError("");
+
+            const response = await resendVerificationEmail(
+                formData.email.trim()
+            );
+
+            setResendMessage(
+                response.message ||
+                "If your account exists and is not verified, a verification email has been sent."
+            );
+
+        } catch (err) {
+            console.error(err);
+
+            setResendMessage(
+                err.response?.data?.detail ||
+                err.response?.data?.message ||
+                "Unable to send verification email. Please try again later."
+            );
+
+        } finally {
+            setResendLoading(false);
         }
     };
 
@@ -118,6 +168,34 @@ const LoginPage = () => {
                         <p className="text-red-400 text-sm">
                             {error}
                         </p>
+                    )}
+
+                    {showResend && (
+                        <div className="border border-yellow-500/30 bg-yellow-500/10 rounded-lg p-4 space-y-3">
+
+                            <p className="text-yellow-300 text-sm">
+                                Your email is not verified yet.
+                                Please verify it before logging in.
+                            </p>
+
+                            <button
+                                type="button"
+                                onClick={handleResendVerification}
+                                disabled={resendLoading || !formData.email.trim()}
+                                className="w-full border border-yellow-500/50 text-yellow-300 hover:bg-yellow-500/10 disabled:opacity-50 py-2 rounded-lg font-semibold transition"
+                            >
+                                {resendLoading
+                                    ? "Sending email..."
+                                    : "Resend Verification Email"}
+                            </button>
+
+                            {resendMessage && (
+                                <p className="text-green-400 text-sm">
+                                    {resendMessage}
+                                </p>
+                            )}
+
+                        </div>
                     )}
 
                     <button
