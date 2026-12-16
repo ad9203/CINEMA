@@ -65,7 +65,8 @@ public class EmailVerificationService {
 
         // Build verification link
         String verificationLink =
-        	    frontendUrl + "/verify-email?token=" + rawToken;
+                frontendUrl.replaceAll("/+$", "") 
+                + "/verify-email?token=" + rawToken;
 
         String subject = "Verify your CINEMA account";
 
