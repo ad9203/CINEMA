@@ -7,7 +7,6 @@ CINEMA is a web-based movie ticket booking platform that allows users to discove
 The application combines a responsive React frontend with a RESTful Spring Boot backend, PostgreSQL persistence, JWT-based authentication, and email verification.
 
 **Live Demo:** https://cinema-frontend-6x0b.onrender.com/  
-**GitHub Repository:** https://github.com/ad9203/CINEMA
 
 ---
 
@@ -427,17 +426,6 @@ These experiences helped connect backend concepts with real application behavior
 
 ---
 
-## 👨‍💻 Author
-
-**Aditya Prakash Nathan**
-
-Computer Science Engineering Graduate | Full-Stack Developer
-
-Interested in building scalable web applications, backend systems, and practical software engineering solutions.
-
-- GitHub: https://github.com/ad9203
-
----
 
 ## ⭐ If You Like This Project
 
