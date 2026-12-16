@@ -13,6 +13,9 @@ import BookingSuccessPage from "../pages/BookingSuccessPage";
 import MyBookingsPage from "../pages/MyBookingsPage";
 import LoginPage from "../pages/LoginPage";
 import RegisterPage from "../pages/RegisterPage";
+import VerifyEmailPage from "../pages/VerifyEmailPage";
+import ResetPasswordPage from "../pages/ResetPasswordPage";
+import ForgotPasswordPage from "../pages/ForgotPasswordPage";
 
 import ProtectedRoute from "./ProtectedRoute";
 
@@ -29,7 +32,10 @@ const AppRouter = () => {
                     <Route path="/movies/:id/shows" element={<ShowSelectionPage />} />
                     <Route path="/login" element={<LoginPage />} />
                     <Route path="/register" element={<RegisterPage />} />
-
+                    <Route path="/verify-email" element={<VerifyEmailPage />} />
+                    <Route path="/reset-password" element={<ResetPasswordPage />} />
+                    <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+                    
                     {/* Protected routes */}
                     <Route element={<ProtectedRoute />}>
                         <Route

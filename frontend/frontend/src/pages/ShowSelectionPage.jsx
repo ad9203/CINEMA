@@ -107,7 +107,7 @@ const ShowSelectionPage = () => {
                     value={date}
                     min={getTodayDate()}
                     onChange={(e) => setDate(e.target.value)}
-                    className="w-full bg-[#02040f] border border-white/20 rounded-lg px-4 py-3 text-white outline-none focus:border-red-500 transition"
+                    className="w-full bg-[#057c25] border border-white/20 rounded-lg px-4 py-3 text-white outline-none focus:border-red-500 transition"
                 />
 
             </div>

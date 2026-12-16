@@ -8,8 +8,27 @@ const apiClient = axios.create({
     }
 });
 
-// Attach JWT token automatically to requests
+// Attach JWT only to protected API requests
 apiClient.interceptors.request.use((config) => {
+
+    const publicAuthEndpoints = [
+        "/auth/register",
+        "/auth/login",
+        "/auth/verify-email",
+        "/auth/resend-verification",
+        "/auth/forgot-password",
+        "/auth/reset-password"
+    ];
+
+    const isPublicAuthRequest = publicAuthEndpoints.some(
+        endpoint => config.url?.startsWith(endpoint)
+    );
+
+    if (isPublicAuthRequest) {
+        delete config.headers.Authorization;
+        return config;
+    }
+
     const token = localStorage.getItem("token");
 
     if (token) {

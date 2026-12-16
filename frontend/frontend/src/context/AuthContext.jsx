@@ -43,7 +43,7 @@ export const AuthProvider = ({ children }) => {
         initializeAuth();
     }, []);
 
-    // Login
+  // Login
     const login = async (credentials) => {
         const data = await loginUser(credentials);
 
@@ -59,12 +59,7 @@ export const AuthProvider = ({ children }) => {
     const register = async (userData) => {
         const data = await registerUser(userData);
 
-        localStorage.setItem("token", data.token);
-
-        const currentUser = await getCurrentUser();
-        setUser(currentUser);
-
-        return currentUser;
+        return data;
     };
 
     // Logout

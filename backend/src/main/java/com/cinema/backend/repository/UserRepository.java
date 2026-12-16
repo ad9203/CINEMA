@@ -21,9 +21,10 @@ public class UserRepository {
             INSERT INTO users (
                 full_name,
                 email,
-                password_hash
+                password_hash,
+                email_verified
             )
-            VALUES (?, ?, ?)
+            VALUES (?, ?, ?, FALSE)
             RETURNING id
             """;
 
@@ -44,7 +45,8 @@ public class UserRepository {
                 full_name,
                 email,
                 password_hash,
-                role
+                role,
+                email_verified
             FROM users
             WHERE LOWER(email) = LOWER(?)
             """;
@@ -66,17 +68,37 @@ public class UserRepository {
             jdbcTemplate.queryForObject(sql, Boolean.class, email)
         );
     }
+
+    public Map<String, Object> findById(Long userId) {
+
+        String sql = """
+            SELECT id, full_name, email
+            FROM users
+            WHERE id = ?
+            """;
+
+        return jdbcTemplate.queryForMap(sql, userId);
+    }
+
+    public void markEmailVerified(Long userId) {
+
+        String sql = """
+            UPDATE users
+            SET email_verified = TRUE
+            WHERE id = ?
+            """;
+
+        jdbcTemplate.update(sql, userId);
+    }
     
+    public void updatePassword(Long userId, String passwordHash) {
 
-public Map<String, Object> findById(Long userId) {
+        String sql = """
+            UPDATE users
+            SET password_hash = ?
+            WHERE id = ?
+            """;
 
-    String sql = """
-        SELECT id, full_name, email
-        FROM users
-        WHERE id = ?
-        """;
-
-    return jdbcTemplate.queryForMap(sql, userId);
-}
-
+        jdbcTemplate.update(sql, passwordHash, userId);
+    }
 }
